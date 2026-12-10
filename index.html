@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVORA — وكالة تسويق عقاري</title>
+<meta name="description" content="اكتشف العقارات السكنية والتجارية والإدارية والصناعية والفندقية والأراضي في مصر والخليج مع أفورا.">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171717'/%3E%3Cpath d='M18 46 32 16l14 30' fill='none' stroke='%23B79A70' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23.5 36h17' stroke='%23FCFBF8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charcoal:#171717;--ivory:#F5F1E9;--bronze:#B79A70;--bronze-d:#8E7451;--stone:#88847D;--stone-d:#5F5C57;--paper:#FCFBF8;--line:#E7E2D8;--display:'Manrope',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--hh:72px}
+html[lang=ar]{--display:'Alexandria','IBM Plex Sans Arabic',sans-serif;--body:'IBM Plex Sans Arabic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--charcoal);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{line-height:1.75}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:2px}
+::selection{background:var(--bronze);color:var(--charcoal)}
+h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.025em;line-height:1.08}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:400;letter-spacing:0;line-height:1.3}
+.wrap{max-width:88rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.sec{padding:clamp(5rem,9vw,7rem) 0}
+.ivory{background:var(--ivory)}.dark{background:var(--charcoal);color:var(--paper)}
+.h-xl{font-size:clamp(2.75rem,7.2vw,6.75rem);line-height:.98;letter-spacing:-.035em}
+.h-lg{font-size:clamp(2.25rem,4.8vw,4.25rem)}
+.h-md{font-size:clamp(1.75rem,3vw,2.75rem)}
+.muted{color:var(--stone-d)}.small{font-size:.875rem}.xs{font-size:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.5rem;border-radius:999px;font-size:.9375rem;font-weight:500;border:1px solid transparent;cursor:pointer;transition:background .3s var(--ease),border-color .3s,color .3s;background:none}
+.btn-dark{background:var(--charcoal);color:var(--paper)}.btn-dark:hover{background:#2E2D2B}
+.btn-light{background:var(--paper);color:var(--charcoal)}.btn-light:hover{background:var(--ivory)}
+.btn-ghost{border-color:rgba(252,251,248,.4);color:var(--paper)}.btn-ghost:hover{border-color:var(--paper);background:rgba(252,251,248,.08)}
+.btn-out{border-color:rgba(23,23,23,.2)}.btn-out:hover{border-color:var(--charcoal)}
+.btn-wa{background:#1f6f4a;color:#fff}
+.link{text-decoration:underline;text-decoration-color:rgba(183,154,112,.6);text-underline-offset:6px}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.875rem;background:var(--paper);cursor:pointer}
+.chip.on{background:var(--charcoal);color:var(--paper);border-color:var(--charcoal)}
+.field{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:.75rem;padding:.75rem 1rem;font-size:.9375rem}
+.field:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(183,154,112,.22)}
+.field.err{border-color:#a33}
+label.lbl{display:block;font-size:.875rem;color:var(--stone-d);margin-bottom:.35rem}
+.ph{position:absolute;inset:0;background:#232322 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23B79A70' stroke-opacity='.18' stroke-width='.6'%3E%3Cpath d='M-40 300 L120 40 L260 300M15 300 L160 40 L290 300M70 300 L200 40 L320 300M125 300 L240 40 L350 300M180 300 L280 40 L380 300M0 210H400'/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.img{position:relative;overflow:hidden;background:var(--ivory)}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hover:hover .img img{transform:scale(1.045)}
+.tag{position:absolute;top:.75rem;inset-inline-start:.75rem;display:flex;gap:.35rem;flex-wrap:wrap;z-index:2}
+.tag span{border-radius:999px;padding:.2rem .6rem;font-size:.75rem;background:rgba(23,23,23,.8);color:var(--paper);backdrop-filter:blur(6px)}
+.tag .lt{background:rgba(252,251,248,.92);color:var(--charcoal)}
+.tag .smp{border:1px dashed rgba(252,251,248,.7);background:rgba(23,23,23,.55)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s var(--ease),color .5s,border-color .5s;border-bottom:1px solid transparent;color:var(--paper)}
+header.top.solid{background:rgba(252,251,248,.95);color:var(--charcoal);border-color:var(--line);backdrop-filter:blur(10px)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:var(--hh)}
+.logo{display:inline-flex;align-items:baseline;gap:.35em;font-family:'Manrope',sans-serif;direction:ltr}
+.logo b{font-weight:300;font-size:1.35rem;letter-spacing:.42em}
+.logo i{display:inline-block;width:1.25rem;height:1px;background:var(--bronze)}
+nav.main{display:flex;gap:1.75rem}
+nav.main a{font-size:.9375rem;opacity:.78;padding:.5rem 0}nav.main a:hover{opacity:1}
+.hright{display:flex;align-items:center;gap:.75rem}
+.lang{background:none;border:0;cursor:pointer;font-size:.875rem;opacity:.85;padding:.5rem .75rem}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit}
+header.top:not(.solid) .cta{border-color:rgba(252,251,248,.4);background:none;color:var(--paper)}
+#drawer{position:fixed;inset:0;z-index:45;background:var(--charcoal);color:var(--paper);clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--hh) + 2rem) 1.5rem 2.5rem}
+#drawer.open{clip-path:inset(0 0 0 0)}
+#drawer a.big{display:block;font-family:var(--display);font-size:2.4rem;font-weight:300;padding:.3rem 0}
+@media(max-width:1023px){nav.main,.hright .cta,.hright .lang{display:none}.menu-btn{display:inline-flex;align-items:center;justify-content:center}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--paper);background:var(--charcoal);overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;animation:settle 2.4s var(--ease) both}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#171717 0%,rgba(23,23,23,.45) 50%,rgba(23,23,23,.25))}
+.hero>.wrap{width:100%}
+.hero h1{max-width:16ch}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 span>span{animation:rise 1.1s var(--ease) both}
+.hero h1 span:nth-child(2)>span{animation-delay:.14s}
+.fade{animation:fade 1s .9s both}.up{animation:up .8s 1.1s var(--ease) both}
+@keyframes settle{from{transform:scale(1.12);opacity:.4}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(105%)}}@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.search{margin-top:4rem;position:relative;background:var(--paper);color:var(--charcoal);border-radius:1.5rem;padding:.6rem;box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+.search::before{content:"";position:absolute;top:-2rem;inset-inline-start:0;width:6rem;height:1px;background:var(--bronze)}
+.seg{display:inline-flex;background:var(--ivory);border-radius:999px;padding:.25rem}
+.seg button{border:0;background:none;border-radius:999px;padding:.35rem 1.25rem;font-size:.875rem;cursor:pointer;color:var(--stone-d)}
+.seg button.on{background:var(--charcoal);color:var(--paper)}
+.sgrid{display:grid;grid-template-columns:1.1fr 1fr 1.2fr auto;gap:0 1rem;align-items:end;padding:0 1rem .25rem}
+.sgrid label{display:block;border-inline-end:1px solid var(--line);padding-inline-end:1rem}
+.sgrid label:nth-of-type(3){border:0}
+.sgrid small{display:block;padding-top:.5rem;font-size:.75rem;color:var(--stone)}
+.sgrid select,.sgrid input{width:100%;height:3rem;border:0;background:none;font-size:.9375rem;cursor:pointer}
+.sgrid select:focus,.sgrid input:focus{outline:none}
+.sgo{width:3.5rem;height:3.5rem;border-radius:999px;border:0;background:var(--charcoal);color:var(--paper);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:767px){.sgrid{grid-template-columns:1fr 1fr}.sgrid label{border:0;border-bottom:1px solid var(--line)}.sgo{grid-column:1/-1;width:100%;border-radius:999px;margin-top:.75rem;height:3rem}}
+
+/* section head */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:3rem}
+.shead p{margin-top:1rem;max-width:36rem;font-size:1.125rem}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem 1.5rem}
+@media(max-width:1199px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559px){.grid4{grid-template-columns:1fr}}
+.card{position:relative;cursor:pointer}
+.card .img{aspect-ratio:4/5;border-radius:1.25rem}
+.card h3{font-size:1.3rem;line-height:1.35;margin-top:.35rem}
+.card .meta{font-size:.875rem;color:var(--stone);margin-top:1rem}
+.card .price{font-weight:500;font-size:1.0625rem;margin-top:.5rem}
+.card .facts{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.875rem;color:var(--stone-d);margin-top:.5rem}
+.card .ref{font-size:.75rem;color:var(--stone);margin-top:.5rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:2rem}
+.filters .field{width:auto;padding:.55rem .9rem;border-radius:999px}
+.filters input.field{min-width:15rem;flex:1}
+.count{font-family:var(--display);font-size:1.5rem;margin-inline-end:auto}
+.empty{background:var(--ivory);border-radius:1.5rem;padding:3rem}
+/* categories */
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.tile{position:relative;overflow:hidden;border-radius:1.5rem;background:var(--charcoal);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;min-height:18rem;cursor:pointer;isolation:isolate;border:0;text-align:start}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(23,23,23,.85),rgba(23,23,23,.2) 55%,transparent)}
+.tile h3{font-size:1.9rem}.tile p{color:rgba(252,251,248,.75);margin-top:.5rem;max-width:28rem}
+.tile .go{margin-top:1rem;font-size:.875rem}.tile .go b{font-weight:400;border-bottom:1px solid var(--bronze)}
+.t0{grid-column:span 7;grid-row:span 2;min-height:36rem}.t1,.t2{grid-column:span 5}.t3,.t4{grid-column:span 6}.t5{grid-column:span 12;min-height:22rem}
+@media(max-width:767px){.mosaic>*{grid-column:1/-1!important;min-height:20rem!important}}
+/* projects */
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
+.prow:last-child{border-bottom:1px solid var(--line)}
+.prow .img{aspect-ratio:16/10;border-radius:1.25rem}
+.prow dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;margin-top:1.5rem;font-size:.9375rem}
+dt{font-size:.875rem;color:var(--stone)}
+@media(max-width:767px){.prow{grid-template-columns:1fr}}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.9375rem;min-width:46rem}
+.tbl th{font-weight:400;font-size:.875rem;color:rgba(252,251,248,.5);text-align:start;padding:.75rem 1rem .75rem 0;border-bottom:1px solid rgba(252,251,248,.15)}
+html[dir=rtl] .tbl th{padding:.75rem 0 .75rem 1rem}
+.tbl td{padding:1.25rem 1rem 1.25rem 0;border-bottom:1px solid rgba(252,251,248,.1);color:rgba(252,251,248,.78)}
+html[dir=rtl] .tbl td{padding:1.25rem 0 1.25rem 1rem}
+.tbl tr{cursor:pointer}.tbl tbody tr:hover{background:rgba(252,251,248,.04)}
+.tbl td:first-child{color:var(--paper)}.tbl td:last-child,.tbl th:last-child{text-align:end;color:var(--paper);font-weight:500}
+/* misc grids */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2.5rem}
+@media(max-width:899px){.g3{grid-template-columns:1fr 1fr}}@media(max-width:559px){.g3{grid-template-columns:1fr}}
+.pillar{border-top:1px solid rgba(23,23,23,.15);padding-top:1.5rem}.pillar h3{font-size:1.5rem}.pillar p{margin-top:.75rem;color:var(--stone-d)}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:4rem}
+.about .img{aspect-ratio:4/5;border-radius:1.5rem}
+@media(max-width:899px){.about{grid-template-columns:1fr}}
+.post .img{aspect-ratio:3/2;border-radius:1.25rem}
+.cta{position:relative;overflow:hidden;isolation:isolate}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:-2}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(23,23,23,.9),rgba(23,23,23,.5),rgba(23,23,23,.1))}
+html[dir=rtl] .cta::after{background:linear-gradient(to left,rgba(23,23,23,.9),rgba(23,23,23,.5),rgba(23,23,23,.1))}
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:3.5rem}
+@media(max-width:899px){.contact{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:1.5rem;padding:clamp(1.5rem,3vw,2.5rem)}
+.form>*+*{margin-top:1rem}
+.errmsg{color:#8b1e1e;font-size:.8125rem;margin-top:.3rem}
+footer{background:var(--charcoal);color:rgba(252,251,248,.78)}
+.fgrid{display:grid;grid-template-columns:4fr 2fr 3fr 3fr;gap:3rem;padding:4rem 0}
+.fgrid h4{font-family:var(--body);font-weight:500;font-size:.875rem;color:var(--paper);margin-bottom:1rem}
+.fgrid li{list-style:none;margin-bottom:.6rem}.fgrid a:hover{color:var(--paper)}
+@media(max-width:767px){.fgrid{grid-template-columns:1fr 1fr}}
+.fbot{border-top:1px solid rgba(252,251,248,.1);padding:1.5rem 0;font-size:.875rem;color:rgba(252,251,248,.5)}
+.note{border-inline-start:2px solid var(--bronze);padding-inline-start:1rem;font-size:.875rem;color:var(--stone-d)}
+/* modal */
+#modal{position:fixed;inset:0;z-index:80;background:rgba(23,23,23,.6);display:none;overflow-y:auto;padding:2rem 1rem}
+#modal.open{display:block}
+.mbox{max-width:68rem;margin:0 auto;background:var(--paper);border-radius:1.5rem;overflow:hidden;animation:up .45s var(--ease)}
+.mbox .img{aspect-ratio:16/8}
+.mgrid{display:grid;grid-template-columns:7fr 5fr;gap:2.5rem;padding:2rem}
+@media(max-width:899px){.mgrid{grid-template-columns:1fr}}
+.mclose{position:absolute;top:1rem;inset-inline-end:1rem;z-index:3;width:44px;height:44px;border-radius:999px;border:0;background:rgba(252,251,248,.92);cursor:pointer;font-size:1.25rem}
+.kf{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;border-block:1px solid var(--line);padding:1.5rem 0;margin-top:1.5rem}
+.kf dd{font-family:var(--display);font-size:1.25rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;z-index:99;background:var(--paper);padding:.5rem 1rem;border-radius:999px}
+</style>
+</head>
+<body>
+<a href="#main" class="skip" data-t="skip"></a>
+<header class="top" id="top">
+  <div class="wrap hbar">
+    <a href="#" class="logo" aria-label="AVORA"><b>AVORA</b><i></i></a>
+    <nav class="main" aria-label="Main">
+      <a href="#properties" data-t="nav.properties"></a><a href="#projects" data-t="nav.projects"></a><a href="#investment" data-t="nav.investment"></a>
+      <a href="#about" data-t="nav.about"></a><a href="#insights" data-t="nav.insights"></a><a href="#contact" data-t="nav.contact"></a>
+    </nav>
+    <div class="hright">
+      <button class="lang" data-lang-toggle></button>
+      <a href="#contact" class="btn btn-dark cta" data-t="nav.talk"></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="drawer" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a class="big" href="#properties" data-t="nav.properties"></a><a class="big" href="#projects" data-t="nav.projects"></a><a class="big" href="#investment" data-t="nav.investment"></a>
+    <a class="big" href="#about" data-t="nav.about"></a><a class="big" href="#insights" data-t="nav.insights"></a><a class="big" href="#contact" data-t="nav.contact"></a>
+  </nav>
+  <div style="display:flex;gap:.75rem;border-top:1px solid rgba(252,251,248,.15);padding-top:1.5rem"><a href="#contact" class="btn btn-light" data-t="nav.talk"></a><button class="btn btn-ghost" data-lang-toggle></button></div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="bg" id="heroBg"></div>
+    <div class="wrap" style="padding-top:10rem;padding-bottom:3rem">
+      <h1 class="h-xl" id="heroH"></h1>
+      <p class="fade" id="heroP" style="margin-top:1.75rem;max-width:36rem;font-size:1.125rem;color:rgba(252,251,248,.8)"></p>
+      <div class="up" style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem"><a href="#properties" class="btn btn-light" data-t="hero.explore"></a><a href="#about" class="btn btn-ghost" data-t="hero.discover"></a></div>
+      <form class="search up" id="heroSearch" role="search">
+        <div style="padding:.35rem 1rem 0"><div class="seg" role="radiogroup"><button type="button" class="on" data-type="sale" data-t="s.buy"></button><button type="button" data-type="rent" data-t="s.rent"></button></div></div>
+        <div class="sgrid">
+          <label><small data-t="s.category"></small><select id="hsCat"></select></label>
+          <label><small data-t="s.city"></small><select id="hsCity"></select></label>
+          <label><small data-t="s.maxPrice"></small><input id="hsMax" inputmode="numeric" data-ph="s.anyPrice"></label>
+          <button class="sgo" type="submit" data-aria="s.search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="properties"><div class="wrap">
+    <div class="shead"><div><h2 class="h-lg" data-t="home.featured"></h2><p class="muted" data-t="home.featuredSub"></p></div></div>
+    <div class="filters">
+      <span class="count" id="count" aria-live="polite"></span>
+      <input class="field" id="fQ" type="search" data-ph="s.keyword">
+      <select class="field" id="fType"></select>
+      <select class="field" id="fCat"></select>
+      <select class="field" id="fCity"></select>
+      <select class="field" id="fSort"></select>
+      <button class="btn btn-out" id="fClear" data-t="s.clear" style="min-height:2.5rem"></button>
+    </div>
+    <div class="grid4" id="grid"></div>
+    <div style="text-align:center;margin-top:3rem"><button class="btn btn-out" id="more" data-t="s.more"></button></div>
+  </div></section>
+
+  <section class="ivory"><div class="wrap sec">
+    <div class="shead"><div><h2 class="h-lg" data-t="home.categories"></h2><p class="muted" data-t="home.categoriesSub"></p></div></div>
+    <div class="mosaic" id="mosaic"></div>
+  </div></section>
+
+  <section class="sec" id="projects"><div class="wrap">
+    <div class="shead"><div><h2 class="h-lg" data-t="home.projects"></h2><p class="muted" data-t="home.projectsSub"></p></div></div>
+    <div id="projList"></div>
+  </div></section>
+
+  <section class="dark" id="investment"><div class="wrap sec">
+    <div class="shead"><div><h2 class="h-lg" data-t="home.investment"></h2><p style="color:rgba(252,251,248,.65)" data-t="home.investmentSub"></p></div></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th data-t="d.type"></th><th data-t="d.location"></th><th data-t="d.area"></th><th data-t="d.invType"></th><th data-t="d.devStatus"></th><th data-t="d.asking"></th></tr></thead><tbody id="invBody"></tbody></table></div>
+    <p class="small" style="margin-top:1.5rem;max-width:40rem;color:rgba(252,251,248,.45)" data-t="inv.disclaimer"></p>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><h2 class="h-lg" style="margin-bottom:3rem" data-t="home.why"></h2><div class="g3" id="pillars"></div></div></section>
+
+  <section class="ivory" id="about"><div class="wrap sec about">
+    <div class="img" id="aboutImg"></div>
+    <div>
+      <h2 class="h-lg" data-t="home.about"></h2>
+      <p class="muted" id="aboutIntro" style="margin-top:1.5rem;font-size:1.2rem"></p>
+      <dl class="g3" id="aboutDl" style="margin-top:2.5rem;gap:2rem"></dl>
+      <div style="margin-top:2.5rem;border-top:1px solid rgba(23,23,23,.1);padding-top:2rem"><h3 style="font-size:1.1rem" data-t="home.services"></h3><div id="services" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem"></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="insights"><div class="wrap">
+    <div class="shead"><div><h2 class="h-lg" data-t="home.insights"></h2><p class="muted" data-t="home.insightsSub"></p></div></div>
+    <div class="g3" id="posts"></div>
+  </div></section>
+
+  <section class="dark cta" id="ctaSec"><div class="wrap" style="padding:clamp(7rem,12vw,10rem) clamp(1.25rem,4vw,3rem)">
+    <h2 class="h-xl" id="ctaH" style="max-width:14ch"></h2>
+    <p id="ctaP" style="margin-top:1.5rem;max-width:32rem;font-size:1.125rem;color:rgba(252,251,248,.75)"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem"><a href="#contact" class="btn btn-light" data-t="nav.talk"></a><a href="#properties" class="btn btn-ghost" data-t="hero.explore"></a></div>
+  </div></section>
+
+  <section class="sec" id="contact"><div class="wrap contact">
+    <div><h2 class="h-lg" data-t="c.title"></h2><p class="muted" style="margin-top:1.25rem;font-size:1.125rem" data-t="c.sub"></p><div id="contactActions" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem"></div></div>
+    <div class="box" id="formBox"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#"><b style="color:var(--paper)">AVORA</b><i></i></a><p style="margin-top:1.5rem;max-width:20rem;color:rgba(252,251,248,.6)" data-t="f.desc"></p></div>
+    <div><h4 data-t="f.company"></h4><ul><li><a href="#properties" data-t="nav.properties"></a></li><li><a href="#projects" data-t="nav.projects"></a></li><li><a href="#investment" data-t="nav.investment"></a></li><li><a href="#about" data-t="nav.about"></a></li><li><a href="#insights" data-t="nav.insights"></a></li></ul></div>
+    <div><h4 data-t="f.types"></h4><ul id="fCats"></ul></div>
+    <div><h4 data-t="f.contact"></h4><ul id="fContact"></ul></div>
+  </div>
+  <div class="fbot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem"><span id="copy"></span><button class="lang" style="color:inherit;padding:0" data-lang-toggle></button></div>
+</div></footer>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="mbox" style="position:relative" id="mbox"></div></div>
+
+<script>
+/* ---- Site settings: fill these in before publishing ---- */
+const CONFIG = {
+  whatsapp: '',              // e.g. '201001234567' (country code, digits only) — enables WhatsApp buttons
+  phone: '',                 // e.g. '+20 100 123 4567'
+  email: '',                 // e.g. 'hello@avora.com' — the contact form opens an email to this address
+  apiBase: ''                // optional: URL of the AVORA API (e.g. 'https://api.avora.com') to store enquiries as leads
+};
+const DATA = {"categories":[{"slug":"residential","nameEn":"Residential","nameAr":"سكني","descriptionEn":"Apartments, villas and homes in established and emerging communities.","descriptionAr":"شقق وفلل ومنازل في مجتمعات راسخة وأخرى صاعدة.","imageUrl":"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"apartments","nameEn":"Apartments","nameAr":"شقق"},{"slug":"studios","nameEn":"Studios","nameAr":"استوديوهات"},{"slug":"duplexes","nameEn":"Duplexes","nameAr":"دوبلكس"},{"slug":"penthouses","nameEn":"Penthouses","nameAr":"بنتهاوس"},{"slug":"independent-villas","nameEn":"Independent Villas","nameAr":"فلل مستقلة"},{"slug":"townhouses","nameEn":"Townhouses","nameAr":"تاون هاوس"},{"slug":"twin-houses","nameEn":"Twin Houses","nameAr":"توين هاوس"},{"slug":"mansions","nameEn":"Mansions","nameAr":"قصور"},{"slug":"chalets","nameEn":"Chalets","nameAr":"شاليهات"},{"slug":"serviced-apartments","nameEn":"Serviced Apartments","nameAr":"شقق فندقية مخدومة"},{"slug":"hotel-apartments","nameEn":"Hotel Apartments","nameAr":"شقق فندقية"},{"slug":"residential-buildings","nameEn":"Residential Buildings","nameAr":"عمارات سكنية"},{"slug":"residential-compounds","nameEn":"Entire Residential Compounds","nameAr":"كمبوندات سكنية كاملة"},{"slug":"compound-units","nameEn":"Residential Units in Compounds","nameAr":"وحدات سكنية داخل كمبوند"},{"slug":"other-residential","nameEn":"Other Residential","nameAr":"أنواع سكنية أخرى"}]},{"slug":"commercial","nameEn":"Commercial","nameAr":"تجاري","descriptionEn":"Retail, showrooms and food & beverage spaces with real street presence.","descriptionAr":"محلات ومعارض ومساحات مطاعم ذات حضور حقيقي على الشارع.","imageUrl":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"retail-shops","nameEn":"Retail Shops","nameAr":"محلات تجارية"},{"slug":"commercial-units","nameEn":"Commercial Units","nameAr":"وحدات تجارية"},{"slug":"mall-units","nameEn":"Shopping Mall Units","nameAr":"وحدات داخل مول"},{"slug":"shopping-malls","nameEn":"Entire Shopping Malls","nameAr":"مولات تجارية كاملة"},{"slug":"showrooms","nameEn":"Showrooms","nameAr":"معارض"},{"slug":"restaurants","nameEn":"Restaurants","nameAr":"مطاعم"},{"slug":"cafes","nameEn":"Cafés","nameAr":"كافيهات"},{"slug":"commercial-buildings","nameEn":"Commercial Buildings","nameAr":"مبانٍ تجارية"},{"slug":"commercial-floors","nameEn":"Commercial Floors","nameAr":"أدوار تجارية"},{"slug":"commercial-investment-units","nameEn":"Commercial Investment Units","nameAr":"وحدات تجارية استثمارية"},{"slug":"other-commercial","nameEn":"Other Commercial Assets","nameAr":"أصول تجارية أخرى"}]},{"slug":"administrative","nameEn":"Administrative","nameAr":"إداري","descriptionEn":"Offices, headquarters and medical space for growing organisations.","descriptionAr":"مكاتب ومقرات رئيسية ومساحات طبية للمؤسسات النامية.","imageUrl":"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"administrative-offices","nameEn":"Administrative Offices","nameAr":"مكاتب إدارية"},{"slug":"corporate-headquarters","nameEn":"Corporate Headquarters","nameAr":"مقرات رئيسية للشركات"},{"slug":"administrative-floors","nameEn":"Entire Administrative Floors","nameAr":"أدوار إدارية كاملة"},{"slug":"administrative-buildings","nameEn":"Administrative Buildings","nameAr":"مبانٍ إدارية"},{"slug":"medical-clinics","nameEn":"Medical Clinics","nameAr":"عيادات طبية"},{"slug":"medical-centers","nameEn":"Medical Centers","nameAr":"مراكز طبية"},{"slug":"medical-offices","nameEn":"Medical Offices","nameAr":"مكاتب طبية"},{"slug":"coworking-spaces","nameEn":"Coworking Spaces","nameAr":"مساحات عمل مشتركة"},{"slug":"business-centers","nameEn":"Business Centers","nameAr":"مراكز أعمال"},{"slug":"other-administrative","nameEn":"Other Administrative Units","nameAr":"وحدات إدارية أخرى"}]},{"slug":"industrial","nameEn":"Industrial","nameAr":"صناعي","descriptionEn":"Factories, warehouses and logistics facilities in established industrial zones.","descriptionAr":"مصانع ومخازن ومنشآت لوجستية في مناطق صناعية قائمة.","imageUrl":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"factories","nameEn":"Factories","nameAr":"مصانع"},{"slug":"warehouses","nameEn":"Warehouses","nameAr":"مخازن"},{"slug":"storage-facilities","nameEn":"Storage Facilities","nameAr":"منشآت تخزين"},{"slug":"industrial-workshops","nameEn":"Industrial Workshops","nameAr":"ورش صناعية"},{"slug":"industrial-units","nameEn":"Industrial Units","nameAr":"وحدات صناعية"},{"slug":"industrial-buildings","nameEn":"Industrial Buildings","nameAr":"مبانٍ صناعية"},{"slug":"logistics-facilities","nameEn":"Logistics Facilities","nameAr":"منشآت لوجستية"},{"slug":"distribution-centers","nameEn":"Distribution Centers","nameAr":"مراكز توزيع"},{"slug":"industrial-plots","nameEn":"Industrial Land","nameAr":"أراضٍ صناعية"}]},{"slug":"hospitality","nameEn":"Hospitality","nameAr":"فندقي وسياحي","descriptionEn":"Hotels, resorts and coastal assets for operators and investors.","descriptionAr":"فنادق ومنتجعات وأصول ساحلية للمشغلين والمستثمرين.","imageUrl":"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"hotels","nameEn":"Hotels","nameAr":"فنادق"},{"slug":"resorts","nameEn":"Resorts","nameAr":"منتجعات"},{"slug":"tourist-villages","nameEn":"Tourist Villages","nameAr":"قرى سياحية"},{"slug":"hospitality-hotel-apartments","nameEn":"Hotel Apartments","nameAr":"شقق فندقية"},{"slug":"hospitality-serviced-apartments","nameEn":"Serviced Apartments","nameAr":"شقق مخدومة"},{"slug":"coastal-chalets","nameEn":"Coastal Chalets","nameAr":"شاليهات ساحلية"},{"slug":"tourist-buildings","nameEn":"Tourist Buildings","nameAr":"مبانٍ سياحية"},{"slug":"hospitality-investment-assets","nameEn":"Hospitality Investment Assets","nameAr":"أصول استثمار فندقي"},{"slug":"holiday-homes","nameEn":"Holiday Homes","nameAr":"منازل العطلات"}]},{"slug":"land","nameEn":"Land","nameAr":"أراضي","descriptionEn":"Plots for development, investment and every permitted use.","descriptionAr":"قطع أراضٍ للتطوير والاستثمار ولكل الاستخدامات المسموح بها.","imageUrl":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80","children":[{"slug":"residential-land","nameEn":"Residential Land","nameAr":"أراضٍ سكنية"},{"slug":"commercial-land","nameEn":"Commercial Land","nameAr":"أراضٍ تجارية"},{"slug":"administrative-land","nameEn":"Administrative Land","nameAr":"أراضٍ إدارية"},{"slug":"industrial-land","nameEn":"Industrial Land","nameAr":"أراضٍ صناعية"},{"slug":"agricultural-land","nameEn":"Agricultural Land","nameAr":"أراضٍ زراعية"},{"slug":"tourism-land","nameEn":"Tourism Land","nameAr":"أراضٍ سياحية"},{"slug":"coastal-land","nameEn":"Coastal Land","nameAr":"أراضٍ ساحلية"},{"slug":"investment-land","nameEn":"Investment Land","nameAr":"أراضٍ استثمارية"},{"slug":"mixed-use-land","nameEn":"Mixed-Use Land","nameAr":"أراضٍ متعددة الاستخدامات"},{"slug":"development-land","nameEn":"Development Land","nameAr":"أراضٍ للتطوير"},{"slug":"new-city-land","nameEn":"New City Land","nameAr":"أراضي المدن الجديدة"},{"slug":"other-land","nameEn":"Other Land","nameAr":"أراضٍ أخرى"}]}],"cities":[{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة","countryCode":"EG"},{"slug":"giza","nameEn":"Giza","nameAr":"الجيزة","countryCode":"EG"},{"slug":"new-administrative-capital","nameEn":"New Administrative Capital","nameAr":"العاصمة الإدارية الجديدة","countryCode":"EG"},{"slug":"alexandria","nameEn":"Alexandria","nameAr":"الإسكندرية","countryCode":"EG"},{"slug":"north-coast","nameEn":"North Coast","nameAr":"الساحل الشمالي","countryCode":"EG"},{"slug":"red-sea","nameEn":"Red Sea","nameAr":"البحر الأحمر","countryCode":"EG"},{"slug":"ain-sokhna","nameEn":"Ain Sokhna","nameAr":"العين السخنة","countryCode":"EG"},{"slug":"10th-of-ramadan","nameEn":"10th of Ramadan","nameAr":"العاشر من رمضان","countryCode":"EG"},{"slug":"riyadh","nameEn":"Riyadh","nameAr":"الرياض","countryCode":"SA"},{"slug":"jeddah","nameEn":"Jeddah","nameAr":"جدة","countryCode":"SA"},{"slug":"dubai","nameEn":"Dubai","nameAr":"دبي","countryCode":"AE"},{"slug":"abu-dhabi","nameEn":"Abu Dhabi","nameAr":"أبوظبي","countryCode":"AE"},{"slug":"kuwait-city","nameEn":"Kuwait City","nameAr":"مدينة الكويت","countryCode":"KW"},{"slug":"doha","nameEn":"Doha","nameAr":"الدوحة","countryCode":"QA"},{"slug":"manama","nameEn":"Manama","nameAr":"المنامة","countryCode":"BH"},{"slug":"muscat","nameEn":"Muscat","nameAr":"مسقط","countryCode":"OM"}],"countries":[{"code":"EG","nameEn":"Egypt","nameAr":"مصر"},{"code":"SA","nameEn":"Saudi Arabia","nameAr":"السعودية"},{"code":"AE","nameEn":"United Arab Emirates","nameAr":"الإمارات"},{"code":"KW","nameEn":"Kuwait","nameAr":"الكويت"},{"code":"QA","nameEn":"Qatar","nameAr":"قطر"},{"code":"BH","nameEn":"Bahrain","nameAr":"البحرين"},{"code":"OM","nameEn":"Oman","nameAr":"عُمان"}],"properties":[{"code":"AV-EG1001","titleEn":"Garden Villa with Private Pool","titleAr":"فيلا بحديقة وحمام سباحة خاص","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":42000000,"currency":"EGP","priceType":"total","totalArea":480,"landArea":null,"areaUnit":"sqm","bedrooms":5,"bathrooms":6,"mainImage":"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Independent Villas","nameAr":"فلل مستقلة"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"New Cairo","nameAr":"القاهرة الجديدة"},"country":"EG"},{"code":"AV-EG1002","titleEn":"Three-Bedroom Apartment Overlooking the Park","titleAr":"شقة ثلاث غرف تطل على الحديقة","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":9800000,"currency":"EGP","priceType":"total","totalArea":185,"landArea":null,"areaUnit":"sqm","bedrooms":3,"bathrooms":3,"mainImage":"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Apartments","nameAr":"شقق"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"Fifth Settlement","nameAr":"التجمع الخامس"},"country":"EG"},{"code":"AV-EG1003","titleEn":"Penthouse with Roof Terrace","titleAr":"بنتهاوس مع روف خاص","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":18500000,"currency":"EGP","priceType":"total","totalArea":260,"landArea":null,"areaUnit":"sqm","bedrooms":4,"bathrooms":4,"mainImage":"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Penthouses","nameAr":"بنتهاوس"},"city":{"slug":"giza","nameEn":"Giza","nameAr":"الجيزة"},"district":{"nameEn":"Sheikh Zayed","nameAr":"الشيخ زايد"},"country":"EG"},{"code":"AV-EG1004","titleEn":"Townhouse in a Gated Community","titleAr":"تاون هاوس في مجتمع مسوّر","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":14200000,"currency":"EGP","priceType":"total","totalArea":240,"landArea":null,"areaUnit":"sqm","bedrooms":4,"bathrooms":3,"mainImage":"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Townhouses","nameAr":"تاون هاوس"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"Mostakbal City","nameAr":"مستقبل سيتي"},"country":"EG"},{"code":"AV-EG1005","titleEn":"Furnished Apartment for Rent in Zamalek","titleAr":"شقة مفروشة للإيجار في الزمالك","transactionType":"rent","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":95000,"currency":"EGP","priceType":"per_month","totalArea":160,"landArea":null,"areaUnit":"sqm","bedrooms":2,"bathrooms":2,"mainImage":"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Apartments","nameAr":"شقق"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"Zamalek","nameAr":"الزمالك"},"country":"EG"},{"code":"AV-EG1006","titleEn":"Beachfront Chalet","titleAr":"شاليه على الشاطئ","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":11500000,"currency":"EGP","priceType":"total","totalArea":140,"landArea":null,"areaUnit":"sqm","bedrooms":3,"bathrooms":2,"mainImage":"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Chalets","nameAr":"شاليهات"},"city":{"slug":"north-coast","nameEn":"North Coast","nameAr":"الساحل الشمالي"},"district":{"nameEn":"Ras El Hekma","nameAr":"رأس الحكمة"},"country":"EG"},{"code":"AV-AE1007","titleEn":"Marina-View Two-Bedroom Apartment","titleAr":"شقة غرفتين بإطلالة على المارينا","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":2350000,"currency":"AED","priceType":"total","totalArea":128,"landArea":null,"areaUnit":"sqm","bedrooms":2,"bathrooms":2,"mainImage":"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Apartments","nameAr":"شقق"},"city":{"slug":"dubai","nameEn":"Dubai","nameAr":"دبي"},"district":{"nameEn":"Dubai Marina","nameAr":"دبي مارينا"},"country":"AE"},{"code":"AV-SA1008","titleEn":"Family Villa in Riyadh","titleAr":"فيلا عائلية في الرياض","transactionType":"sale","availability":"reserved","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":4900000,"currency":"SAR","priceType":"total","totalArea":520,"landArea":null,"areaUnit":"sqm","bedrooms":6,"bathrooms":7,"mainImage":"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Independent Villas","nameAr":"فلل مستقلة"},"city":{"slug":"riyadh","nameEn":"Riyadh","nameAr":"الرياض"},"district":{"nameEn":"Al Malqa","nameAr":"الملقا"},"country":"SA"},{"code":"AV-EG1009","titleEn":"Corner Retail Shop on Main Street","titleAr":"محل تجاري ناصية على شارع رئيسي","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":16800000,"currency":"EGP","priceType":"total","totalArea":110,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80","cat":"commercial","sub":{"nameEn":"Retail Shops","nameAr":"محلات تجارية"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"Heliopolis","nameAr":"مصر الجديدة"},"country":"EG"},{"code":"AV-EG1010","titleEn":"Restaurant Space with Terrace","titleAr":"مساحة مطعم مع تراس","transactionType":"rent","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":220000,"currency":"EGP","priceType":"per_month","totalArea":300,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=80","cat":"commercial","sub":{"nameEn":"Restaurants","nameAr":"مطاعم"},"city":{"slug":"giza","nameEn":"Giza","nameAr":"الجيزة"},"district":{"nameEn":"Sheikh Zayed","nameAr":"الشيخ زايد"},"country":"EG"},{"code":"AV-EG1011","titleEn":"Mall Unit in Retail Podium","titleAr":"وحدة داخل مول تجاري","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":7400000,"currency":"EGP","priceType":"total","totalArea":62,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80","cat":"commercial","sub":{"nameEn":"Shopping Mall Units","nameAr":"وحدات داخل مول"},"city":{"slug":"new-administrative-capital","nameEn":"New Administrative Capital","nameAr":"العاصمة الإدارية الجديدة"},"district":{"nameEn":"Central Business District","nameAr":"حي المال والأعمال"},"country":"EG"},{"code":"AV-EG1012","titleEn":"Grade-A Office Floor","titleAr":"دور مكاتب كامل فئة أولى","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":58000000,"currency":"EGP","priceType":"total","totalArea":1150,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80","cat":"administrative","sub":{"nameEn":"Entire Administrative Floors","nameAr":"أدوار إدارية كاملة"},"city":{"slug":"new-administrative-capital","nameEn":"New Administrative Capital","nameAr":"العاصمة الإدارية الجديدة"},"district":{"nameEn":"Central Business District","nameAr":"حي المال والأعمال"},"country":"EG"},{"code":"AV-EG1013","titleEn":"Fitted Office in New Cairo","titleAr":"مكتب مجهز في القاهرة الجديدة","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":5200000,"currency":"EGP","priceType":"total","totalArea":150,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80","cat":"administrative","sub":{"nameEn":"Administrative Offices","nameAr":"مكاتب إدارية"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"New Cairo","nameAr":"القاهرة الجديدة"},"country":"EG"},{"code":"AV-EG1014","titleEn":"Medical Clinic in Medical Tower","titleAr":"عيادة في برج طبي","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":3600000,"currency":"EGP","priceType":"total","totalArea":75,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80","cat":"administrative","sub":{"nameEn":"Medical Clinics","nameAr":"عيادات طبية"},"city":{"slug":"cairo","nameEn":"Cairo","nameAr":"القاهرة"},"district":{"nameEn":"Nasr City","nameAr":"مدينة نصر"},"country":"EG"},{"code":"AV-AE1015","titleEn":"Office for Rent in Business Bay","titleAr":"مكتب للإيجار في الخليج التجاري","transactionType":"rent","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":210000,"currency":"AED","priceType":"per_year","totalArea":140,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80","cat":"administrative","sub":{"nameEn":"Administrative Offices","nameAr":"مكاتب إدارية"},"city":{"slug":"dubai","nameEn":"Dubai","nameAr":"دبي"},"district":{"nameEn":"Business Bay","nameAr":"الخليج التجاري"},"country":"AE"},{"code":"AV-EG1016","titleEn":"Logistics Warehouse near Ring Road","titleAr":"مخزن لوجستي قرب الطريق الدائري","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":38000000,"currency":"EGP","priceType":"total","totalArea":4200,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80","cat":"industrial","sub":{"nameEn":"Warehouses","nameAr":"مخازن"},"city":{"slug":"10th-of-ramadan","nameEn":"10th of Ramadan","nameAr":"العاشر من رمضان"},"district":{"nameEn":"Industrial Area A","nameAr":"المنطقة الصناعية أ"},"country":"EG"},{"code":"AV-EG1017","titleEn":"Food Processing Factory","titleAr":"مصنع تصنيع غذائي","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":true,"investmentTypeEn":"Operating industrial asset","investmentTypeAr":"أصل صناعي قيد التشغيل","developmentStatusEn":"Operational","developmentStatusAr":"قيد التشغيل","price":null,"currency":"EGP","priceType":"on_request","totalArea":9000,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80","cat":"industrial","sub":{"nameEn":"Factories","nameAr":"مصانع"},"city":{"slug":"ain-sokhna","nameEn":"Ain Sokhna","nameAr":"العين السخنة"},"district":{"nameEn":"Industrial Zone","nameAr":"المنطقة الصناعية"},"country":"EG"},{"code":"AV-EG1018","titleEn":"Boutique Hotel on the Red Sea","titleAr":"فندق بوتيك على البحر الأحمر","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":true,"investmentTypeEn":"Hospitality acquisition","investmentTypeAr":"استحواذ فندقي","developmentStatusEn":"Operating","developmentStatusAr":"قيد التشغيل","price":310000000,"currency":"EGP","priceType":"total","totalArea":6500,"landArea":null,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80","cat":"hospitality","sub":{"nameEn":"Hotels","nameAr":"فنادق"},"city":{"slug":"red-sea","nameEn":"Red Sea","nameAr":"البحر الأحمر"},"district":{"nameEn":"El Gouna","nameAr":"الجونة"},"country":"EG"},{"code":"AV-EG1019","titleEn":"Resort Hotel Apartment","titleAr":"شقة فندقية في منتجع","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":7900000,"currency":"EGP","priceType":"total","totalArea":95,"landArea":null,"areaUnit":"sqm","bedrooms":1,"bathrooms":1,"mainImage":"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80","cat":"hospitality","sub":{"nameEn":"Hotel Apartments","nameAr":"شقق فندقية"},"city":{"slug":"north-coast","nameEn":"North Coast","nameAr":"الساحل الشمالي"},"district":{"nameEn":"New Alamein","nameAr":"العلمين الجديدة"},"country":"EG"},{"code":"AV-EG1020","titleEn":"Mixed-Use Plot on the Capital Axis","titleAr":"قطعة أرض متعددة الاستخدامات على محور العاصمة","transactionType":"sale","availability":"available","isFeatured":true,"isInvestment":true,"investmentTypeEn":"Development land","investmentTypeAr":"أرض للتطوير","developmentStatusEn":"Ready for permits","developmentStatusAr":"جاهزة لاستخراج التراخيص","price":145000000,"currency":"EGP","priceType":"total","totalArea":null,"landArea":6000,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80","cat":"land","sub":{"nameEn":"Mixed-Use Land","nameAr":"أراضٍ متعددة الاستخدامات"},"city":{"slug":"new-administrative-capital","nameEn":"New Administrative Capital","nameAr":"العاصمة الإدارية الجديدة"},"district":{"nameEn":"Downtown","nameAr":"الداون تاون"},"country":"EG"},{"code":"AV-EG1021","titleEn":"Agricultural Land on the Desert Road","titleAr":"أرض زراعية على الطريق الصحراوي","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":true,"investmentTypeEn":"Agricultural investment","investmentTypeAr":"استثمار زراعي","developmentStatusEn":"Reclaimed, irrigated","developmentStatusAr":"مستصلحة ومروية","price":1250000,"currency":"EGP","priceType":"total","totalArea":null,"landArea":20,"areaUnit":"feddan","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80","cat":"land","sub":{"nameEn":"Agricultural Land","nameAr":"أراضٍ زراعية"},"city":{"slug":"alexandria","nameEn":"Alexandria","nameAr":"الإسكندرية"},"district":{"nameEn":"Borg El Arab","nameAr":"برج العرب"},"country":"EG"},{"code":"AV-EG1022","titleEn":"Industrial Plot in Sokhna Zone","titleAr":"أرض صناعية في منطقة السخنة","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":true,"investmentTypeEn":"Industrial development","investmentTypeAr":"تطوير صناعي","developmentStatusEn":"Allocated","developmentStatusAr":"مخصصة","price":52000000,"currency":"EGP","priceType":"total","totalArea":null,"landArea":10000,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80","cat":"land","sub":{"nameEn":"Industrial Land","nameAr":"أراضٍ صناعية"},"city":{"slug":"ain-sokhna","nameEn":"Ain Sokhna","nameAr":"العين السخنة"},"district":{"nameEn":"Industrial Zone","nameAr":"المنطقة الصناعية"},"country":"EG"},{"code":"AV-EG1023","titleEn":"Coastal Tourism Land","titleAr":"أرض سياحية ساحلية","transactionType":"sale","availability":"available","isFeatured":false,"isInvestment":true,"investmentTypeEn":"Resort development land","investmentTypeAr":"أرض لتطوير منتجع","developmentStatusEn":"Masterplan approved","developmentStatusAr":"المخطط العام معتمد","price":null,"currency":"EGP","priceType":"on_request","totalArea":null,"landArea":25000,"areaUnit":"sqm","bedrooms":null,"bathrooms":null,"mainImage":"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80","cat":"land","sub":{"nameEn":"Tourism Land","nameAr":"أراضٍ سياحية"},"city":{"slug":"red-sea","nameEn":"Red Sea","nameAr":"البحر الأحمر"},"district":{"nameEn":"Sahl Hasheesh","nameAr":"سهل حشيش"},"country":"EG"},{"code":"AV-EG1024","titleEn":"Sold — Duplex in Sheikh Zayed","titleAr":"تم البيع — دوبلكس في الشيخ زايد","transactionType":"sale","availability":"sold","isFeatured":false,"isInvestment":false,"investmentTypeEn":null,"investmentTypeAr":null,"developmentStatusEn":null,"developmentStatusAr":null,"price":12500000,"currency":"EGP","priceType":"total","totalArea":230,"landArea":null,"areaUnit":"sqm","bedrooms":4,"bathrooms":3,"mainImage":"https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1600&q=80","cat":"residential","sub":{"nameEn":"Duplexes","nameAr":"دوبلكس"},"city":{"slug":"giza","nameEn":"Giza","nameAr":"الجيزة"},"district":{"nameEn":"Sheikh Zayed","nameAr":"الشيخ زايد"},"country":"EG"}],"projects":[{"nameEn":"Azure Bay","nameAr":"أزور باي","status":"launching","mainImage":"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80","startingPrice":6200000,"currency":"EGP","unitTypes":[{"ar":"شاليهات","en":"Chalets"},{"ar":"شقق فندقية","en":"Hotel apartments"}],"developer":{"nameEn":"Meridian Sands Developments","nameAr":"ميريديان ساندز للتطوير"},"city":{"nameEn":"North Coast","nameAr":"الساحل الشمالي"},"category":{"nameEn":"Hospitality","nameAr":"فندقي وسياحي"}},{"nameEn":"Axis Business District","nameAr":"أكسيس بيزنس ديستريكت","status":"under_construction","mainImage":"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80","startingPrice":null,"currency":"EGP","unitTypes":[{"ar":"مكاتب","en":"Offices"},{"ar":"عيادات","en":"Clinics"},{"ar":"محلات","en":"Retail"}],"developer":{"nameEn":"Atlas Line Properties","nameAr":"أطلس لاين العقارية"},"city":{"nameEn":"New Administrative Capital","nameAr":"العاصمة الإدارية الجديدة"},"category":{"nameEn":"Administrative","nameAr":"إداري"}},{"nameEn":"The Cedars","nameAr":"ذا سيدارز","status":"under_construction","mainImage":"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80","startingPrice":8500000,"currency":"EGP","unitTypes":[{"ar":"شقق","en":"Apartments"},{"ar":"تاون هاوس","en":"Townhouses"},{"ar":"فلل","en":"Villas"}],"developer":{"nameEn":"Meridian Sands Developments","nameAr":"ميريديان ساندز للتطوير"},"city":{"nameEn":"Cairo","nameAr":"القاهرة"},"category":{"nameEn":"Residential","nameAr":"سكني"}},{"nameEn":"Marina Heights","nameAr":"مارينا هايتس","status":"ready","mainImage":"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80","startingPrice":1650000,"currency":"AED","unitTypes":[{"ar":"شقق","en":"Apartments"},{"ar":"بنتهاوس","en":"Penthouses"}],"developer":{"nameEn":"Gulf Horizon Real Estate","nameAr":"جلف هورايزن العقارية"},"city":{"nameEn":"Dubai","nameAr":"دبي"},"category":{"nameEn":"Residential","nameAr":"سكني"}}],"posts":[{"titleEn":"How to Read a Property Listing Like an Advisor","titleAr":"كيف تقرأ إعلان العقار كما يقرؤه المستشار","excerptEn":"Area units, finishing levels and price types — what each line on a listing really tells you.","excerptAr":"وحدات المساحة ومستويات التشطيب وأنواع الأسعار — ما الذي يخبرك به كل سطر في الإعلان.","coverImage":"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80","publishedAt":"2026-12-05T19:03:12.305Z","category":{"nameEn":"Buying Guides","nameAr":"أدلة الشراء"}},{"titleEn":"A Due-Diligence Checklist for Land Buyers","titleAr":"قائمة الفحص النافي للجهالة لمشتري الأراضي","excerptEn":"Ownership type, allocation status and permitted building ratios — the questions to settle before you sign.","excerptAr":"نوع الملكية وحالة التخصيص ونسب البناء المسموح بها — أسئلة يجب حسمها قبل التوقيع.","coverImage":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80","publishedAt":"2026-11-30T19:03:12.307Z","category":{"nameEn":"Investment","nameAr":"الاستثمار"}},{"titleEn":"What to Consider When Choosing an Office in the New Capital","titleAr":"ما الذي تراعيه عند اختيار مكتب في العاصمة الإدارية","excerptEn":"Delivery timelines, fit-out budgets and access — a practical guide for companies planning a move.","excerptAr":"مواعيد التسليم وميزانيات التجهيز وسهولة الوصول — دليل عملي للشركات التي تخطط للانتقال.","coverImage":"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80","publishedAt":"2026-11-25T19:03:12.309Z","category":{"nameEn":"Market Insights","nameAr":"رؤى السوق"}}],"home":{"hero":{"subline":{"ar":"تسوّق أفورا العقارات السكنية والتجارية والاستثمارية في مصر والخليج، بالوضوح والعناية التي تستحقها القرارات الجادة.","en":"AVORA markets residential, commercial and investment real estate across Egypt and the Gulf, with the clarity and care that serious decisions deserve."},"headline":{"ar":"اكتشف أكثر من مجرد عقار... اكتشف فرصتك القادمة.","en":"Discover More Than Properties. Discover Opportunities."},"imageUrl":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=80","videoUrl":"","mobileImageUrl":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=75"},"about":{"intro":{"ar":"أفورا وكالة تسويق عقاري تأسست لسوق يستحق عرضاً أفضل ونصيحة أكثر صدقاً.","en":"AVORA is a real estate marketing agency built for a market that deserves better presentation and more honest advice."},"vision":{"ar":"أن نكون الاسم الأكثر ثقة في التسويق العقاري في مصر والمنطقة العربية.","en":"To be the most trusted name in real estate marketing across Egypt and the Arab region."},"mission":{"ar":"أن نربط الأفراد ورؤوس الأموال بالعقار المناسب، من خلال معلومات واضحة وتسويق استثنائي.","en":"To connect people and capital with the right property, through clear information and exceptional marketing."},"imageUrl":"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80","philosophy":{"ar":"العقار قرار يخص العقد القادم من حياة شخص أو عمله، ونتعامل معه على هذا الأساس.","en":"Real estate is a decision about the next decade of someone’s life or business. We treat it that way."}},"pillars":[{"body":{"ar":"نقرأ كل منطقة بمعطياتها الخاصة: الأسعار والمعروض ومن يشتري فعلاً.","en":"We read each district on its own terms: pricing, supply and who is really buying."},"title":{"ar":"فهم عميق للسوق","en":"Market Understanding"}},{"body":{"ar":"نقدّم كل عقار بتصوير ومحتوى وتموضع مصمم ليُباع.","en":"Every listing is presented with photography, copy and positioning built to sell."},"title":{"ar":"خبرة في التسويق العقاري","en":"Property Marketing Expertise"}},{"body":{"ar":"معلومات واضحة وموثقة للمستثمرين، ولا نعد أبداً بعوائد لا يمكن التحقق منها.","en":"Clear, sourced information for investors. We never promise returns we cannot verify."},"title":{"ar":"رؤى استثمارية استراتيجية","en":"Strategic Investment Insights"}},{"body":{"ar":"مستشار مخصص يتابع طلبك من أول اتصال حتى توقيع العقد.","en":"A dedicated advisor follows your enquiry from first call to signed contract."},"title":{"ar":"دعم مبيعات احترافي","en":"Professional Sales Support"}},{"body":{"ar":"مشترون وشركاء في مصر ودول الخليج، نخدمهم بالعربية والإنجليزية.","en":"Buyers and partners across Egypt and the GCC, served in Arabic and English."},"title":{"ar":"انتشار محلي وإقليمي","en":"Local and Regional Reach"}},{"body":{"ar":"نقيس الحملات من البداية للنهاية لتذهب الميزانيات لما يحقق نتائج حقيقية.","en":"Campaigns are measured end to end, so budgets follow what genuinely converts."},"title":{"ar":"تسويق قائم على البيانات","en":"Data-Driven Marketing"}}],"finalCta":{"subline":{"ar":"أخبرنا بما تبحث عنه، وسيعود إليك مستشار من أفورا بخيارات حقيقية.","en":"Tell us what you are looking for. An AVORA advisor will come back to you with real options."},"headline":{"ar":"قرارك العقاري القادم يبدأ من هنا.","en":"Your Next Property Decision Starts Here."},"imageUrl":"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2400&q=80"},"categoryImages":{}},"services":[{"key":"marketing","body":{"ar":"التموضع والتصوير والمحتوى والحملات المدفوعة للأصول الفردية والمشروعات الكاملة.","en":"Positioning, photography, content and paid campaigns for individual assets and full projects."},"icon":"megaphone","title":{"ar":"التسويق العقاري","en":"Property Marketing"}},{"key":"sales","body":{"ar":"مستشار مخصص يحدد احتياجاتك ويرشح الخيارات وينظم المعاينات ويدعم التفاوض.","en":"A dedicated advisor who qualifies, shortlists, arranges viewings and supports negotiation."},"icon":"handshake","title":{"ar":"الاستشارات البيعية","en":"Sales Advisory"}},{"key":"investment","body":{"ar":"معلومات موثقة عن فرص الأراضي والعقار التجاري والفندقي، دون وعود بعوائد.","en":"Sourced information on land, commercial and hospitality opportunities — without promised returns."},"icon":"chart","title":{"ar":"الاستشارات الاستثمارية","en":"Investment Advisory"}},{"key":"launch","body":{"ar":"استراتيجية دخول السوق وتوليد العملاء المحتملين للمطورين عند إطلاق مراحل جديدة.","en":"Go-to-market strategy and lead generation for developers launching new phases."},"icon":"rocket","title":{"ar":"تسويق إطلاق المشروعات","en":"Project Launch Marketing"}},{"key":"research","body":{"ar":"تحليل المعروض والأسعار على مستوى المناطق لدعم القرار.","en":"District-level supply and pricing analysis to support decisions."},"icon":"search","title":{"ar":"أبحاث السوق","en":"Market Research"}},{"key":"partnerships","body":{"ar":"تفويضات تسويق حصرية ومشتركة مع المطورين في المنطقة.","en":"Exclusive and co-marketing mandates with developers across the region."},"icon":"building","title":{"ar":"الشراكات مع المطورين","en":"Developer Partnerships"}}]};
+
+const T = {
+en:{skip:'Skip to content',nav:{properties:'Properties',projects:'Projects',investment:'Investment',about:'About',insights:'Insights',contact:'Contact',talk:'Talk to our team'},lang:'العربية',
+ hero:{explore:'Explore properties',discover:'Discover AVORA'},
+ s:{buy:'Buy',rent:'Rent',any:'Buy or rent',category:'Property type',anyCat:'Any type',city:'City',anyCity:'Any city',maxPrice:'Max price (EGP)',anyPrice:'No limit',search:'Search',keyword:'Search by area, title or reference code',clear:'Clear filters',more:'Show more',
+  sort:{featured:'Featured first',price_asc:'Price: low to high',price_desc:'Price: high to low',area_desc:'Largest area'},none:'No properties match these filters',noneHint:'Try removing a filter, or tell our team what you need.',count:n=>n===1?'1 property':n+' properties'},
+ home:{featured:'Properties',featuredSub:'Search the listings our advisors are presenting this month.',categories:'Explore by property type',categoriesSub:'Six asset classes, each with its own specialists.',explore:'Explore',
+  projects:'Featured projects',projectsSub:'Developments we market on behalf of their developers.',investment:'Investment opportunities',investmentSub:'Land, operating assets and income property — presented with the facts we can verify, never with promised returns.',
+  why:'Why AVORA',about:'About AVORA',services:'What we do',insights:'Market insights',insightsSub:'Guides and analysis from our advisors.',read:'Read article',philosophy:'Philosophy',mission:'Mission',vision:'Vision'},
+ d:{type:'Type',location:'Location',area:'Area',invType:'Investment type',devStatus:'Development status',asking:'Asking price',beds:'Bedrooms',baths:'Bathrooms',status:'Status',developer:'Developer',from:'From',unitTypes:'Unit types',onReq:'Price on request',ask:'Ask about this property',view:'View details'},
+ avail:{available:'Available',reserved:'Reserved',sold:'Sold',rented:'Rented'},ps:{planning:'Planning',launching:'Launching',under_construction:'Under construction',ready:'Ready',delivered:'Delivered'},
+ card:{featured:'Featured',sample:'Sample listing',ref:'Ref.',beds:n=>n+' bed'+(n>1?'s':''),baths:n=>n+' bath'+(n>1?'s':'')},units:{sqm:'m²',feddan:'feddan',acre:'acres',hectare:'ha'},per:{per_month:'/ month',per_year:'/ year',per_sqm:'/ m²'},
+ inv:{disclaimer:'Information is provided for marketing purposes and is not investment advice. Verify all details independently before making a decision.'},
+ c:{title:'Contact AVORA',sub:'Tell us what you are looking for, or ask about a listing. An advisor replies within one working day.',wa:'WhatsApp',call:'Call',email:'Email'},
+ form:{title:'Tell us what you’re looking for',name:'Full name',phone:'Phone number',phoneHint:'Include your country code, e.g. +20 100 123 4567',email:'Email (optional)',msg:'Message',consent:'I agree to AVORA contacting me about this enquiry.',send:'Send enquiry',req:'This field is required',
+  done:'Thank you — your enquiry is ready.',doneMail:'Your email app has opened with the enquiry. Send it to reach our team.',doneApi:'Your enquiry is with our team. Reference: ',preview:'Preview mode: this page is not yet connected to an inbox. Set CONFIG.email or CONFIG.apiBase in index.html to receive enquiries.',again:'Send another enquiry',fail:'We couldn’t send your enquiry. Please try again.',sending:'Sending…'},
+ f:{desc:'Premium real estate marketing across Egypt and the Arab region.',company:'Company',types:'Property types',contact:'Contact',rights:y=>'© '+y+' AVORA. All rights reserved.'},sampleNote:'This is sample data shown while the site is being built. It is not a real property.'},
+ar:{skip:'تخطَّ إلى المحتوى',nav:{properties:'العقارات',projects:'المشروعات',investment:'الاستثمار',about:'عن أفورا',insights:'رؤى السوق',contact:'تواصل معنا',talk:'تحدث مع فريقنا'},lang:'English',
+ hero:{explore:'استكشف العقارات',discover:'تعرّف على أفورا'},
+ s:{buy:'شراء',rent:'إيجار',any:'شراء أو إيجار',category:'نوع العقار',anyCat:'كل الأنواع',city:'المدينة',anyCity:'كل المدن',maxPrice:'أعلى سعر (جنيه)',anyPrice:'بلا حد',search:'بحث',keyword:'ابحث بالمنطقة أو العنوان أو الرقم المرجعي',clear:'مسح الفلاتر',more:'عرض المزيد',
+  sort:{featured:'المميز أولاً',price_asc:'السعر: من الأقل',price_desc:'السعر: من الأعلى',area_desc:'الأكبر مساحة'},none:'لا توجد عقارات تطابق هذه الفلاتر',noneHint:'جرّب إزالة أحد الفلاتر، أو أخبر فريقنا بما تحتاجه.',count:n=>n===1?'عقار واحد':n===2?'عقاران':n.toLocaleString('ar-EG')+' عقار'},
+ home:{featured:'العقارات',featuredSub:'ابحث في العقارات التي يعرضها مستشارونا هذا الشهر.',categories:'تصفح حسب نوع العقار',categoriesSub:'ست فئات من الأصول، لكل منها متخصصون.',explore:'استكشف',
+  projects:'مشروعات مميزة',projectsSub:'مشروعات نسوّقها نيابة عن مطوريها.',investment:'فرص استثمارية',investmentSub:'أراضٍ وأصول تشغيلية وعقارات مدرة للدخل — نعرضها بالمعلومات التي يمكننا التحقق منها، دون وعود بعوائد.',
+  why:'لماذا أفورا',about:'عن أفورا',services:'ماذا نقدم',insights:'رؤى السوق',insightsSub:'أدلة وتحليلات من مستشارينا.',read:'اقرأ المقال',philosophy:'فلسفتنا',mission:'الرسالة',vision:'الرؤية'},
+ d:{type:'النوع',location:'الموقع',area:'المساحة',invType:'نوع الاستثمار',devStatus:'حالة التطوير',asking:'السعر المطلوب',beds:'غرف النوم',baths:'الحمامات',status:'الحالة',developer:'المطور',from:'يبدأ من',unitTypes:'أنواع الوحدات',onReq:'السعر عند الطلب',ask:'اسأل عن هذا العقار',view:'عرض التفاصيل'},
+ avail:{available:'متاح',reserved:'محجوز',sold:'تم البيع',rented:'تم التأجير'},ps:{planning:'قيد التخطيط',launching:'إطلاق جديد',under_construction:'تحت الإنشاء',ready:'جاهز',delivered:'تم التسليم'},
+ card:{featured:'مميز',sample:'إعلان تجريبي',ref:'مرجع',beds:n=>n.toLocaleString('ar-EG')+' غرف',baths:n=>n.toLocaleString('ar-EG')+' حمام'},units:{sqm:'م²',feddan:'فدان',acre:'أكر',hectare:'هكتار'},per:{per_month:'/ شهرياً',per_year:'/ سنوياً',per_sqm:'/ م²'},
+ inv:{disclaimer:'المعلومات مقدمة لأغراض تسويقية وليست نصيحة استثمارية. تحقق من جميع التفاصيل بشكل مستقل قبل اتخاذ أي قرار.'},
+ c:{title:'تواصل مع أفورا',sub:'أخبرنا بما تبحث عنه أو اسأل عن عقار معين. يرد أحد مستشارينا خلال يوم عمل واحد.',wa:'واتساب',call:'اتصال',email:'البريد'},
+ form:{title:'أخبرنا بما تبحث عنه',name:'الاسم بالكامل',phone:'رقم الهاتف',phoneHint:'أضف كود الدولة، مثال: ‎+20 100 123 4567',email:'البريد الإلكتروني (اختياري)',msg:'الرسالة',consent:'أوافق على تواصل أفورا معي بخصوص هذا الطلب.',send:'إرسال الطلب',req:'هذا الحقل مطلوب',
+  done:'شكراً لك — طلبك جاهز.',doneMail:'فُتح تطبيق البريد بطلبك. أرسله ليصل إلى فريقنا.',doneApi:'وصل طلبك إلى فريقنا. الرقم المرجعي: ',preview:'وضع المعاينة: هذه الصفحة غير متصلة ببريد بعد. أضف CONFIG.email أو CONFIG.apiBase في ملف index.html لاستقبال الطلبات.',again:'إرسال طلب آخر',fail:'تعذّر إرسال طلبك. حاول مرة أخرى.',sending:'جارٍ الإرسال…'},
+ f:{desc:'تسويق عقاري متميز في مصر والمنطقة العربية.',company:'الشركة',types:'أنواع العقارات',contact:'التواصل',rights:y=>'© '+y+' أفورا. جميع الحقوق محفوظة.'},sampleNote:'هذه بيانات تجريبية تُعرض أثناء بناء الموقع، وليست عقاراً حقيقياً.'}
+};
+
+let L = (()=>{try{const s=localStorage.getItem('avora_lang');if(s==='en'||s==='ar')return s}catch(e){} return /^en/i.test(navigator.language)?'en':'ar'})();
+const tr=()=>T[L];
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const pick=(o,b)=>o?(o[b+(L==='ar'?'Ar':'En')]||o[b+(L==='ar'?'En':'Ar')]||''):'';
+const bi=v=>v?(v[L]||v[L==='ar'?'en':'ar']||''):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,o={})=>new Intl.NumberFormat(L==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2,...o}).format(v);
+const money=(v,c,compact)=>{if(compact&&v>=1e5)return nf(v,{notation:'compact',maximumFractionDigits:v>=1e7?0:1})+' '+c;try{return new Intl.NumberFormat(L==='ar'?'ar-EG':'en-US',{style:'currency',currency:c,maximumFractionDigits:0,currencyDisplay:c==='USD'||c==='EUR'?'symbol':'code'}).format(v)}catch(e){return nf(v)+' '+c}};
+const price=(p,compact)=>p.priceType==='on_request'||p.price==null?tr().d.onReq:money(p.price,p.currency,compact)+(tr().per[p.priceType]?' '+tr().per[p.priceType]:'');
+const area=p=>{const v=p.totalArea??p.landArea;return v==null?'':nf(v)+' '+tr().units[p.areaUnit]};
+const place=p=>[pick(p.district,'name'),pick(p.city,'name')].filter(Boolean).join(L==='ar'?'، ':', ');
+const img=(src,alt='',eager)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} onerror="this.outerHTML='<div class=ph></div>'">`:'<div class="ph"></div>';
+const usdRate={EGP:49.5,AED:3.6725,SAR:3.75,USD:1};
+const toEgp=p=>p.price==null?null:p.price/(usdRate[p.currency]||1)*usdRate.EGP;
+
+/* ---- state & filters ---- */
+const st={type:'',cat:'',city:'',max:'',q:'',sort:'featured',shown:8};
+function results(){
+  const q=st.q.trim().toLowerCase();
+  let r=DATA.properties.filter(p=>p.availability!=='sold'&&p.availability!=='rented'
+    &&(!st.type||p.transactionType===st.type)&&(!st.cat||p.cat===st.cat)&&(!st.city||(p.city&&p.city.slug===st.city))
+    &&(!st.max||(toEgp(p)!=null&&toEgp(p)<=Number(st.max)))
+    &&(!q||[p.titleEn,p.titleAr,p.code,p.district&&p.district.nameEn,p.district&&p.district.nameAr,p.city&&p.city.nameEn,p.city&&p.city.nameAr].some(x=>x&&x.toLowerCase().includes(q))));
+  const k=p=>toEgp(p)??Infinity;
+  if(st.sort==='price_asc')r.sort((a,b)=>k(a)-k(b));else if(st.sort==='price_desc')r.sort((a,b)=>(toEgp(b)??-1)-(toEgp(a)??-1));
+  else if(st.sort==='area_desc')r.sort((a,b)=>(b.totalArea??b.landArea??0)-(a.totalArea??a.landArea??0));else r.sort((a,b)=>b.isFeatured-a.isFeatured);
+  return r;
+}
+function card(p,i){
+  const d=tr(),facts=[area(p),p.bedrooms?d.card.beds(p.bedrooms):'',p.bathrooms?d.card.baths(p.bathrooms):''].filter(Boolean);
+  const type=p.sub?pick(p.sub,'name'):pick(DATA.categories.find(c=>c.slug===p.cat),'name');
+  return `<article class="card hover" tabindex="0" role="button" data-code="${p.code}" aria-label="${esc(pick(p,'title'))}">
+   <div class="img">${img(p.mainImage,pick(p,'title'),i<2)}<div class="tag">${p.availability!=='available'?`<span>${d.avail[p.availability]}</span>`:''}${p.isFeatured&&p.availability==='available'?`<span class="lt">${d.card.featured}</span>`:''}<span class="smp">${d.card.sample}</span></div></div>
+   <p class="meta">${esc(type)}${place(p)?` <span style="color:#B8B4AC">/</span> ${esc(place(p))}`:''}</p>
+   <h3>${esc(pick(p,'title'))}</h3><p class="price">${esc(price(p))}</p>
+   ${facts.length?`<p class="facts">${facts.map(f=>`<span>${esc(f)}</span>`).join('')}</p>`:''}<p class="ref">${d.card.ref} <bdi dir="ltr">${p.code}</bdi></p></article>`;
+}
+function renderGrid(){
+  const r=results(),d=tr().s;
+  document.getElementById('count').textContent=d.count(r.length);
+  document.getElementById('grid').innerHTML=r.length?r.slice(0,st.shown).map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3 class="h-md">${d.none}</h3><p class="muted" style="margin-top:1rem">${d.noneHint}</p><a href="#contact" class="btn btn-dark" style="margin-top:1.5rem">${tr().nav.talk}</a></div>`;
+  document.getElementById('more').style.display=r.length>st.shown?'':'none';
+}
+function opts(sel,list,any,val){sel.innerHTML=`<option value="">${any}</option>`+list.map(([v,l])=>`<option value="${v}" ${v===val?'selected':''}>${esc(l)}</option>`).join('')}
+function fillSelects(){
+  const d=tr().s,cats=DATA.categories.map(c=>[c.slug,pick(c,'name')]);
+  const cities=DATA.cities.filter(c=>DATA.properties.some(p=>p.city&&p.city.slug===c.slug)).map(c=>[c.slug,pick(c,'name')]);
+  opts(hsCat,cats,d.anyCat,st.cat);opts(hsCity,cities,d.anyCity,st.city);
+  opts(fCat,cats,d.anyCat,st.cat);opts(fCity,cities,d.anyCity,st.city);opts(fType,[['sale',d.buy],['rent',d.rent]],d.any,st.type);
+  fSort.innerHTML=Object.entries(d.sort).map(([k,v])=>`<option value="${k}" ${k===st.sort?'selected':''}>${v}</option>`).join('');
+}
+
+/* ---- static sections ---- */
+function render(){
+  const d=tr(),H=DATA.home;
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.title=L==='ar'?'أفورا — وكالة تسويق عقاري':'AVORA — Real Estate Marketing Agency';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=get(d,e.dataset.t));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=get(d,e.dataset.ph));
+  document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',get(d,e.dataset.aria)));
+  document.querySelectorAll('[data-lang-toggle]').forEach(e=>{e.textContent=d.lang;e.lang=L==='ar'?'en':'ar'});
+  heroBg.innerHTML=`<picture><source media="(max-width:767px)" srcset="${esc(H.hero.mobileImageUrl||H.hero.imageUrl)}">${img(H.hero.imageUrl,'',true)}</picture>`;
+  heroH.innerHTML=bi(H.hero.headline).split(/(?<=[.؟!…])\s+/).map(l=>`<span><span>${esc(l)}</span></span>`).join('');
+  heroP.textContent=bi(H.hero.subline);
+  fillSelects();renderGrid();
+  mosaic.innerHTML=DATA.categories.slice(0,6).map((c,i)=>{const n=DATA.properties.filter(p=>p.cat===c.slug).length;return `<button class="tile t${i}" data-cat="${c.slug}">${img(c.imageUrl)}<h3>${esc(pick(c,'name'))}</h3><p>${esc(pick(c,'description'))}</p><span class="go"><b>${d.home.explore}</b>${n?` &nbsp;<span style="opacity:.6">${d.s.count(n)}</span>`:''}</span></button>`}).join('');
+  projList.innerHTML=DATA.projects.map(p=>`<article class="prow hover"><div class="img">${img(p.mainImage,pick(p,'name'))}<div class="tag"><span class="smp">${d.card.sample}</span></div></div><div>
+    <p class="small" style="color:var(--stone)">${esc([pick(p.developer,'name'),pick(p.city,'name')].filter(Boolean).join(' / '))}</p><h3 class="h-md" style="margin-top:.5rem">${esc(pick(p,'name'))}</h3>
+    <dl>${p.category?`<div><dt>${d.d.type}</dt><dd>${esc(pick(p.category,'name'))}</dd></div>`:''}<div><dt>${d.d.status}</dt><dd>${d.ps[p.status]||p.status}</dd></div>
+    ${p.unitTypes.length?`<div style="grid-column:1/-1"><dt>${d.d.unitTypes}</dt><dd>${esc(p.unitTypes.map(u=>u[L]).join(L==='ar'?'، ':', '))}</dd></div>`:''}
+    <div><dt>${d.d.from}</dt><dd style="font-weight:500">${p.startingPrice?money(p.startingPrice,p.currency,true):d.d.onReq}</dd></div></dl></div></article>`).join('');
+  invBody.innerHTML=DATA.properties.filter(p=>p.isInvestment).map(p=>`<tr data-code="${p.code}" tabindex="0"><td>${esc(pick(p.sub,'name')||p.cat)}</td><td>${esc(place(p))}</td><td>${esc(area(p))}</td><td>${esc(pick(p,'investmentType'))}</td><td>${esc(pick(p,'developmentStatus'))}</td><td>${esc(price(p,true))}</td></tr>`).join('');
+  pillars.innerHTML=(H.pillars||[]).map(x=>`<div class="pillar"><h3>${esc(bi(x.title))}</h3><p>${esc(bi(x.body))}</p></div>`).join('');
+  aboutImg.innerHTML=img(H.about.imageUrl);aboutIntro.textContent=bi(H.about.intro);
+  aboutDl.innerHTML=['philosophy','mission','vision'].map(k=>`<div><dt style="font-family:var(--display);font-size:1.15rem;color:var(--charcoal)">${d.home[k]}</dt><dd class="muted small" style="margin-top:.5rem">${esc(bi(H.about[k]))}</dd></div>`).join('');
+  services.innerHTML=DATA.services.map(s=>`<span class="chip" style="cursor:default">${esc(bi(s.title))}</span>`).join('');
+  posts.innerHTML=DATA.posts.filter(p=>pick(p,'title')).map(p=>`<article class="post hover"><div class="img">${img(p.coverImage)}</div><p class="small" style="color:var(--stone);margin-top:1rem">${esc(pick(p.category,'name'))} / ${new Intl.DateTimeFormat(L==='ar'?'ar-EG':'en-GB',{dateStyle:'long'}).format(new Date(p.publishedAt))}</p><h3 style="font-size:1.5rem;margin-top:.5rem">${esc(pick(p,'title'))}</h3><p class="muted" style="margin-top:.75rem">${esc(pick(p,'excerpt'))}</p></article>`).join('');
+  ctaSec.querySelector('img')?.remove();ctaSec.insertAdjacentHTML('afterbegin',img(H.finalCta.imageUrl));
+  ctaH.textContent=bi(H.finalCta.headline);ctaP.textContent=bi(H.finalCta.subline);
+  contactActions.innerHTML=actions(L==='ar'?'مرحباً أفورا،':'Hello AVORA,');
+  fCats.innerHTML=DATA.categories.map(c=>`<li><a href="#properties" data-cat="${c.slug}">${esc(pick(c,'name'))}</a></li>`).join('');
+  fContact.innerHTML=[CONFIG.phone&&`<li dir="ltr"><a href="tel:${esc(CONFIG.phone.replace(/\s/g,''))}">${esc(CONFIG.phone)}</a></li>`,CONFIG.whatsapp&&`<li><a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">${d.c.wa}</a></li>`,CONFIG.email&&`<li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>`].filter(Boolean).join('')||`<li style="opacity:.6">—</li>`;
+  copy.textContent=d.f.rights(new Date().getFullYear());
+  renderForm(formBox,null,d.form.title);
+}
+function actions(msg){
+  const d=tr().c;
+  return [CONFIG.whatsapp&&`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}">${d.wa}</a>`,CONFIG.phone&&`<a class="btn btn-out" href="tel:${esc(CONFIG.phone.replace(/\s/g,''))}">${d.call}</a>`,CONFIG.email&&`<a class="btn btn-out" href="mailto:${esc(CONFIG.email)}">${d.email}</a>`].filter(Boolean).join('');
+}
+
+/* ---- enquiry form ---- */
+function renderForm(box,p,title){
+  const f=tr().form,id=Math.random().toString(36).slice(2,7);
+  box.innerHTML=`<form class="form" novalidate><h3 style="font-size:1.6rem">${esc(title)}</h3>
+   <div><label class="lbl" for="n${id}">${f.name}</label><input class="field" id="n${id}" name="fullName" autocomplete="name"></div>
+   <div><label class="lbl" for="p${id}">${f.phone}</label><input class="field" id="p${id}" name="phone" type="tel" dir="ltr" placeholder="+20 100 123 4567" style="text-align:${L==='ar'?'right':'left'}"></div>
+   <div><label class="lbl" for="e${id}">${f.email}</label><input class="field" id="e${id}" name="email" type="email" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"></div>
+   <div><label class="lbl" for="m${id}">${f.msg}</label><textarea class="field" id="m${id}" name="message" rows="4"></textarea></div>
+   <label style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--stone-d);cursor:pointer"><input type="checkbox" name="consent" style="margin-top:.3rem;accent-color:#171717"> <span>${f.consent}</span></label>
+   <p class="errmsg" data-msg role="alert"></p><button class="btn btn-dark" style="width:100%" type="submit">${f.send}</button></form>`;
+  const form=box.querySelector('form'),started=Date.now();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();form.querySelectorAll('.errmsg:not([data-msg])').forEach(x=>x.remove());form.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+    const v=Object.fromEntries(new FormData(form)),errs={};
+    if(!v.fullName||v.fullName.trim().length<2)errs.fullName=f.req;
+    if(!/^\+?[1-9]\d{6,15}$/.test((v.phone||'').replace(/[\s\-().]/g,'')))errs.phone=f.phoneHint;
+    if(!v.consent)errs.consent=f.req;
+    for(const[k,m]of Object.entries(errs)){const el=form.elements[k];if(k!=='consent')el.classList.add('err');(k==='consent'?el.closest('label'):el).insertAdjacentHTML('afterend',`<p class="errmsg">${m}</p>`)}
+    if(Object.keys(errs).length){form.querySelector('.err')?.focus();return}
+    const subject=p?`${p.code} — ${pick(p,'title')}`:'AVORA enquiry';
+    const btn=form.querySelector('button');
+    if(CONFIG.apiBase){
+      btn.disabled=true;btn.textContent=f.sending;
+      try{const u=new URLSearchParams(location.search);const r=await fetch(CONFIG.apiBase.replace(/\/$/,'')+'/api/v1/leads',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fullName:v.fullName,phone:v.phone,email:v.email||null,message:v.message||null,preferredLanguage:L,consent:true,startedAt:started,source:'website_form',sourceUrl:location.href,utmSource:u.get('utm_source')||undefined,utmMedium:u.get('utm_medium')||undefined,utmCampaign:u.get('utm_campaign')||undefined})});
+        const j=await r.json();if(!r.ok)throw 0;return done(box,f.doneApi+(j.ref||''),p,title)}catch(_){form.querySelector('[data-msg]').textContent=f.fail;btn.disabled=false;btn.textContent=f.send;return}
+    }
+    if(CONFIG.email){location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${v.fullName}\n${v.phone}\n${v.email||''}\n\n${v.message||''}`)}`;return done(box,f.doneMail,p,title)}
+    done(box,f.preview,p,title);
+  });
+}
+function done(box,msg,p,title){const f=tr().form;box.innerHTML=`<div role="status" style="background:var(--ivory);border-radius:1.25rem;padding:1.75rem"><h3 style="font-size:1.5rem">${f.done}</h3><p class="muted" style="margin-top:.75rem">${esc(msg)}</p><button class="link" style="margin-top:1.25rem;background:none;border:0;cursor:pointer" type="button">${f.again}</button></div>`;box.querySelector('button').onclick=()=>renderForm(box,p,title)}
+
+/* ---- property modal ---- */
+let lastFocus;
+function openProp(code){
+  const p=DATA.properties.find(x=>x.code===code);if(!p)return;const d=tr();lastFocus=document.activeElement;
+  const kf=[[d.d.type,p.sub?pick(p.sub,'name'):p.cat],[d.d.area,area(p)],p.bedrooms&&[d.d.beds,nf(p.bedrooms)],p.bathrooms&&[d.d.baths,nf(p.bathrooms)],[d.d.status,d.avail[p.availability]]].filter(x=>x&&x[1]);
+  mbox.innerHTML=`<button class="mclose" aria-label="Close">×</button><div class="img">${img(p.mainImage,pick(p,'title'),true)}</div>
+   <div class="mgrid"><div><p class="small" style="color:var(--stone)">${esc(place(p))} · <bdi dir="ltr">${p.code}</bdi></p><h2 class="h-md" style="margin-top:.5rem">${esc(pick(p,'title'))}</h2>
+   <p style="font-family:var(--display);font-size:1.8rem;margin-top:1rem">${esc(price(p))}</p>
+   <dl class="kf">${kf.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   ${p.isInvestment?`<p class="note" style="margin-top:1.5rem">${esc(pick(p,'investmentType'))} — ${esc(pick(p,'developmentStatus'))}. ${d.inv.disclaimer}</p>`:''}
+   <p class="note" style="margin-top:1.5rem">${d.sampleNote}</p><div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem">${actions(L==='ar'?`مرحباً أفورا، أنا مهتم بـ ${pick(p,'title')} (${p.code}).`:`Hello AVORA, I'm interested in ${pick(p,'title')} (${p.code}).`)}</div></div>
+   <div class="box" id="mform"></div></div>`;
+  renderForm(document.getElementById('mform'),p,d.d.ask);
+  modal.classList.add('open');modal.setAttribute('aria-label',pick(p,'title'));document.body.style.overflow='hidden';mbox.querySelector('.mclose').focus();
+  mbox.querySelector('.mclose').onclick=closeProp;
+}
+function closeProp(){modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+modal.addEventListener('click',e=>{if(e.target===modal)closeProp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeProp()});
+
+/* ---- events ---- */
+const goList=()=>document.getElementById('properties').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-code]');if(c){openProp(c.dataset.code);return}
+  const cat=e.target.closest('[data-cat]');if(cat){e.preventDefault();st.cat=cat.dataset.cat;st.shown=8;fillSelects();renderGrid();goList();return}
+  if(e.target.closest('[data-lang-toggle]')){L=L==='ar'?'en':'ar';try{localStorage.setItem('avora_lang',L)}catch(_){}render();closeDrawer();return}
+  if(e.target.closest('#drawer a'))closeDrawer();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-code]'))openProp(e.target.dataset.code)});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b))});
+heroSearch.onsubmit=e=>{e.preventDefault();st.type=document.querySelector('.seg .on').dataset.type;st.cat=hsCat.value;st.city=hsCity.value;st.max=hsMax.value.replace(/[^\d]/g,'');st.shown=8;fillSelects();renderGrid();goList()};
+fType.onchange=()=>{st.type=fType.value;st.shown=8;renderGrid()};fCat.onchange=()=>{st.cat=fCat.value;st.shown=8;renderGrid()};fCity.onchange=()=>{st.city=fCity.value;st.shown=8;renderGrid()};fSort.onchange=()=>{st.sort=fSort.value;renderGrid()};
+let qt;fQ.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=fQ.value;st.shown=8;renderGrid()},250)};
+fClear.onclick=()=>{Object.assign(st,{type:'',cat:'',city:'',max:'',q:'',shown:8});fQ.value='';hsMax.value='';fillSelects();renderGrid()};
+more.onclick=()=>{st.shown+=8;renderGrid()};
+const hdr=document.getElementById('top');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>24&&!drawer.classList.contains('open'));addEventListener('scroll',onScroll,{passive:true});
+function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';onScroll()}
+menuBtn.onclick=()=>{const o=!drawer.classList.contains('open');if(!o)return closeDrawer();drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';hdr.classList.remove('solid')};
+render();onScroll();
+</script>
+</body>
+</html>
