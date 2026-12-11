@@ -202,3 +202,12 @@ footer .social a:hover{border-color:var(--bronze);color:var(--paper)}
 .chips-row{display:flex;flex-wrap:wrap;gap:.5rem}
 .mbar{display:none}
 @media(max-width:899px){.mbar{display:flex;gap:.5rem;position:fixed;inset:auto 0 0;z-index:40;background:rgba(252,251,248,.96);border-top:1px solid var(--line);padding:.75rem;backdrop-filter:blur(8px)}.mbar .btn{flex:1}body.has-mbar{padding-bottom:4.5rem}}
+
+/* brand logo */
+.logo{display:inline-flex;align-items:center;gap:.7rem;direction:ltr}
+.logo img{display:block;width:auto}
+.logo .mk{height:42px}
+.logo .wm{height:17px}
+header.top.solid .wm-gold,header.top:not(.solid) .wm-dark{display:none}
+.logo-foot .mk{height:64px}.logo-foot .wm{height:24px}
+@media(max-width:400px){.logo .mk{height:36px}.logo .wm{height:14px}}

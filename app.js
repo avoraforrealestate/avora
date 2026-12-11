@@ -167,7 +167,7 @@ function chrome() {
   const links = (cls) => NAV.map(([k, href]) => `<a ${cls ? `class="${cls}"` : ''} href="${href}" ${PAGE === k || (PAGE === 'property' && k === 'properties') ? 'aria-current="page"' : ''}>${d.nav[k]}</a>`).join('');
   $('site-header').innerHTML = `<a href="#main" class="skip">${d.skip}</a>
   <header class="top ${PAGE === 'home' ? '' : 'solid'}" id="top"><div class="wrap hbar">
-    <a href="index.html" class="logo" aria-label="AVORA"><b>AVORA</b><i></i></a>
+    <a href="index.html" class="logo" aria-label="AVORA"><img class="mk" src="logo-mark.png" alt="" width="173" height="240"><img class="wm wm-gold" src="logo-word.png" alt="" width="520" height="106"><img class="wm wm-dark" src="logo-word-dark.png" alt="" width="520" height="106"></a>
     <nav class="main" aria-label="Main">${links()}</nav>
     <div class="hright"><button class="lang" data-lang-toggle lang="${L === 'ar' ? 'en' : 'ar'}">${d.lang}</button><a href="contact.html" class="btn btn-dark cta">${d.nav.talk}</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
@@ -175,7 +175,7 @@ function chrome() {
   <div id="drawer" aria-hidden="true"><nav aria-label="Mobile"><a class="big" href="index.html">${d.homeLink}</a>${links('big')}</nav>
     <div style="display:flex;gap:.75rem;border-top:1px solid rgba(252,251,248,.15);padding-top:1.5rem"><a href="contact.html" class="btn btn-light">${d.nav.talk}</a><button class="btn btn-ghost" data-lang-toggle>${d.lang}</button></div></div>`;
   $('site-footer').innerHTML = `<footer><div class="wrap"><div class="fgrid">
-    <div><a class="logo" href="index.html"><b style="color:var(--paper)">AVORA</b><i></i></a><p style="margin:1.5rem 0;max-width:20rem;color:rgba(252,251,248,.6)">${d.f.desc}</p>${socialLinks()}</div>
+    <div><a class="logo logo-foot" href="index.html" aria-label="AVORA"><img class="mk" src="logo-mark.png" alt="" width="173" height="240"><img class="wm" src="logo-word.png" alt="" width="520" height="106"></a><p style="margin:1.5rem 0;max-width:20rem;color:rgba(252,251,248,.6)">${d.f.desc}</p>${socialLinks()}</div>
     <div><h4>${d.f.company}</h4><ul>${NAV.map(([k, h]) => `<li><a href="${h}">${d.nav[k]}</a></li>`).join('')}</ul></div>
     <div><h4>${d.f.types}</h4><ul>${DATA.categories.map((c) => `<li><a href="properties.html?cat=${c.slug}">${esc(pick(c, 'name'))}</a></li>`).join('')}</ul></div>
     <div><h4>${d.f.contact}</h4><ul>${[CONFIG.phone && `<li dir="ltr"><a href="tel:${esc(CONFIG.phone.replace(/\s/g, ''))}">${esc(CONFIG.phone)}</a></li>`, CONFIG.whatsapp && `<li><a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">${d.c.wa}</a></li>`, CONFIG.email && `<li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>`, `<li><a href="contact.html">${d.nav.contact}</a></li>`].filter(Boolean).join('')}</ul></div>
